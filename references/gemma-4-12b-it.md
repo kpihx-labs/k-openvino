@@ -1,7 +1,5 @@
 # gemma-4-12b-it: a one-shot VLM, with its measured envelope
 
-**⚠️ WHEN EDITING THIS FILE, YOU MUST ALSO UPDATE `SKILL.md` (VERSION) AND ITS CHANGELOG.**
-
 > Everything here is measured on `<linux-host>` (Intel Core Ultra 7 155H, Arc iGPU, 30 GiB RAM)
 > with the server on port `11437` and the model on GPU. Nothing is quoted from a datasheet:
 > every number comes from a logged request, and the method is stated each time so it can be
@@ -28,7 +26,7 @@ no audio encoder to call, so an audio part can never be honoured no matter how i
 
 ```jsonc
 {
-  "enable_thinking": false,       // Gemma's template pre-fills an empty thought channel
+  "enable_thinking": true,        // false blinds the vision path (see §6, 2026-09-17)
   "max_context": 3045,            // the measured reliable ceiling (see P1/P2 below)
   "default_output_tokens": 4096,  // clamped to context_length by discovery (so 3045 here)
   "top_p": 0.95,                  // REQUIRED: without a cut, temperature > 0 degenerates
@@ -122,8 +120,9 @@ tuning**, and that is why gemma is a one-shot model here and `qwen3-1.7b` is the
   2.5 to 5.3 % with data-aware methods (AWQ, scale estimation, GPTQ), which is the obvious next
   experiment.
 - **`KV_CACHE_PRECISION = f16`.** Tested, no effect.
-- **`enable_thinking = true`.** Works too, but sometimes leaks the channel name into the answer;
-  `false` is used because it answers directly.
+- **`enable_thinking = true`.** Works, but sometimes leaks the channel name into the answer;
+  `false` was first preferred because it answers directly, until the vision finding below
+  superseded that choice.
 - **`enable_thinking = false` blinds the vision path (measured 2026-09-17).** With `false` the
   template pre-fills an empty thought channel and the model answers "no image provided" to a
   request that carries a valid image tensor and a rendered `<|image|>` marker; the same request

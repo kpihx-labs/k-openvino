@@ -19,4 +19,3 @@ Autonomous, evolving log of durable lessons for this skill domain. Read before n
 7. **An LLM that puts its entire answer inside `<think>`/`reasoning_content` and emits nothing in `content` will silently vanish from a client's UI and can trigger infinite retry loops** (client-side, not server-side) — this is a known cross-vendor pattern (DeepSeek/GLM/Qwen), not specific to this project. Always have a content fallback for this case in any custom server implementing the `reasoning_content` convention.
 
 8. **Qwen3's `enable_thinking=False` is not fully authoritative** on at least this exported checkpoint — the model can still self-emit a `<think>` block despite the empty pre-filled template block. Don't rely on this flag alone to guarantee "no thinking" behavior; verify empirically per checkpoint.
-</content>

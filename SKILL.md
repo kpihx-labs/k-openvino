@@ -17,8 +17,8 @@ metadata:
 
 # OpenVINO GenAI — Local LLM Serving
 
-> Project: `$HOME/<workspace>/AI/openvino/` (uv package `k-openvino`, binary `openvino`). Server: FastAPI OpenAI-compatible, port `11437`, systemd user service `openvino.service`. Published to PyPI as [`k-openvino`](https://pypi.org/project/k-openvino/) (v0.2.0 live, dual remotes `github`+`gitlab` under `<org>/openvino`).
-> See also **`k-ai`** (AI hub registry entry + cross-domain insight) · **`k-ollama`** (Ollama, historical comparison baseline — archived skill) · **`k-opencode`** (custom provider config in `opencode.jsonc`).
+> Project: `$HOME/<workspace>/AI/openvino/` (uv package `k-openvino`, binary `openvino`). Server: FastAPI OpenAI-compatible, port `11437`, systemd user service `openvino.service`. Published to PyPI as [`k-openvino`](https://pypi.org/project/k-openvino/) (live, dual remotes `github`+`gitlab` under `<org>/openvino`).
+> See also **`k-ai`** (AI hub registry entry + cross-domain insight) · **`k-ollama`** (generic Ollama operations, comparison baseline) · **`k-opencode`** (custom provider config in `opencode.jsonc`).
 
 ---
 

@@ -69,4 +69,3 @@ plain text                              (the rest)
 ## Restart caveat
 
 `systemctl --user restart openvino.service` does **not** take effect immediately if a `pipe.generate()` call is mid-flight in a background thread — that raw C++ call has no Python-level cancellation hook, so `SIGTERM` cannot interrupt it. `systemd` waits up to `TimeoutStopSec` (default 90s) before `SIGKILL`. Always verify the NEW `PID` via `systemctl --user status` before re-testing a fix — otherwise you may be testing against the still-running OLD code for up to 90 seconds.
-</content>
