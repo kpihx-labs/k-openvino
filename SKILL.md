@@ -183,4 +183,16 @@ measures comprehension. Numbers and the full method, zone by zone, are in
 - `references/insights.md` — durable lessons
 - `references/gemma-4-12b-it.md`: gemma-4-12b-it measured envelope (current override config, P1/P2 zones with the content-checked method, the prefill-time relation, modality support, why it is one-shot and not agentic, its gotchas)
 
+## Live GPU measurements (2026-12-27, Intel Arc iGPU)
+
+Protocol: 96 tok, `temperature=0`, 3 runs per model, cold load forced via `/v1/unload` before each measurement. Full table and caveats in `references/benchmark.md`.
+
+| Model (IR) | Cold load | Decode | Prefill | Max ctx |
+|---|---|---|---|---|
+| `qwen3-0.6b` (1.19 GB bf16) | 3.89 s | 24.34 tok/s | 59–112 ms | 32 768 |
+| `qwen3-1.7b` (1.72 GB int8) | 4.24 s | 19.17 tok/s | 80–172 ms | 32 768 |
+| `qwen3-4b` (2.26 GB int4) | 5.24 s | 15.06 tok/s | 102–264 ms | 32 768 |
+
+Note: the older **81.50 tok/s** headline in `references/benchmark.md` does **not** apply to the `qwen3-0.6b` bf16 IR served here; use the measured 24.34 tok/s for this IR.
+
 
